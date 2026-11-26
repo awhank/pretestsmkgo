@@ -8,7 +8,8 @@ Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · Supabase (`
 
 ## Fitur
 - Login peserta/admin (Auth opsi B: username=NIK/custom, verifikasi server-side via Supabase RPC).
-- Admin mengaktifkan sesi Pre/Post, jadwal, dan memilih bank soal per sesi (bank soal di DB).
+- Admin mengaktifkan sesi Pre/Post, jadwal, memilih bank soal per sesi (bank soal di DB), dan opsi **acak urutan soal** per sesi.
+- Acak soal deterministik per peserta+tes: urutan tetap saat refresh, tapi Pre-Test dan Post-Test berbeda; soal dan opsi jawaban tetap berpasangan.
 - Dashboard peserta menampilkan status sesi, izin ulang, dan skor.
 - Ujian: 30 soal, timer 60 menit, autosave jawaban lokal sementara, submit dinilai server-side (kunci tidak dikirim ke client).
 - Hasil per soal (jawaban/kunci/benar-salah) dan laporan admin rekap + detail CSV.
@@ -27,6 +28,7 @@ Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · Supabase (`
    - `SUPABASE_SERVICE_ROLE_KEY` (server-only)
    - `APP_SECRET` (random string)
 2. Jalankan `supabase/schema.sql` lalu `supabase/seed.sql` di Supabase SQL Editor.
+   - DB yang sudah ada: jalankan juga `supabase/migrations/20261126_add_shuffle.sql`.
 3. Jalankan app:
 
 ```bash

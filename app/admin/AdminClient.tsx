@@ -87,6 +87,10 @@ export default function AdminClient() {
           {banks.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
         </select>
       </label>
+      <label className="flex items-center gap-2 text-sm text-gray-700 mb-3">
+        <input type="checkbox" checked={!!settings.shuffle?.[k]} onChange={(e) => setSettings((s) => ({ ...s, shuffle: { ...s.shuffle, [k]: e.target.checked } }))} className="w-4 h-4" />
+        Acak urutan soal
+      </label>
       <div className="grid sm:grid-cols-2 gap-3">
         <label className="text-sm text-gray-600">Mulai<input type="datetime-local" value={settings[k].startAt} onChange={(e) => updateSession(k, "startAt", e.target.value)} className="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2" /></label>
         <label className="text-sm text-gray-600">Selesai<input type="datetime-local" value={settings[k].endAt} onChange={(e) => updateSession(k, "endAt", e.target.value)} className="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2" /></label>

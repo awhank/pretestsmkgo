@@ -80,7 +80,7 @@ export default function ExamPage({ testType }: { testType: TestType }) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (Object.keys(answers).length < questions.length) {
-      const missing = questions.filter((q) => !answers[q.id]).map((q) => q.id)
+      const missing = questions.map((q, i) => (answers[q.id] ? null : i + 1)).filter(Boolean) as number[]
       setWarning(`Masih ada soal belum terjawab: ${missing.slice(0, 8).join(", ")}${missing.length > 8 ? "..." : ""}`)
       setCurrent(questions.findIndex((q) => !answers[q.id]))
       return
@@ -129,7 +129,7 @@ export default function ExamPage({ testType }: { testType: TestType }) {
       <div className="max-w-4xl mx-auto py-4 sm:py-6 px-4 sm:px-6">
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-6">
-            <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-2">Soal {q.id}</h2>
+            <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-2">Soal {current + 1}</h2>
             <p className="text-gray-700 text-base sm:text-lg mb-5">{q.question}</p>
             <div className="space-y-3">
               {(["A", "B", "C", "D"] as const).map((k) => (
@@ -141,7 +141,7 @@ export default function ExamPage({ testType }: { testType: TestType }) {
           </div>
           <div className="flex flex-wrap gap-2">
             {questions.map((qq, i) => (
-              <button key={qq.id} type="button" onClick={() => setCurrent(i)} className={`w-8 h-8 rounded text-xs font-medium ${i === current ? "bg-indigo-600 text-white" : answers[qq.id] ? "bg-green-100 text-green-700" : "bg-gray-200 text-gray-600"}`}>{qq.id}</button>
+              <button key={qq.id} type="button" onClick={() => setCurrent(i)} className={`w-8 h-8 rounded text-xs font-medium ${i === current ? "bg-indigo-600 text-white" : answers[qq.id] ? "bg-green-100 text-green-700" : "bg-gray-200 text-gray-600"}`}>{i + 1}</button>
             ))}
           </div>
           {warning && <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded text-sm">{warning}</div>}

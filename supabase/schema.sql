@@ -35,10 +35,12 @@ create table if not exists app_settings (
   pre_start_at timestamptz,
   pre_end_at timestamptz,
   pre_bank_id text not null default 'business_english' references question_banks(id),
+  pre_shuffle boolean not null default false,
   post_enabled boolean not null default false,
   post_start_at timestamptz,
   post_end_at timestamptz,
-  post_bank_id text not null default 'business_english' references question_banks(id)
+  post_bank_id text not null default 'business_english' references question_banks(id),
+  post_shuffle boolean not null default false
 );
 
 create table if not exists results (

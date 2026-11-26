@@ -8,6 +8,7 @@ export type AppSettings = {
   pre: SessionSetting
   post: SessionSetting
   questionBank: { pre: string; post: string }
+  shuffle: { pre: boolean; post: boolean }
   allowRepeat: Record<string, { pre?: boolean; post?: boolean }>
 }
 
@@ -35,6 +36,7 @@ export async function getSettings(): Promise<AppSettings> {
     pre: { enabled: !!s.pre_enabled, startAt: toIsoLocalInput(s.pre_start_at), endAt: toIsoLocalInput(s.pre_end_at) },
     post: { enabled: !!s.post_enabled, startAt: toIsoLocalInput(s.post_start_at), endAt: toIsoLocalInput(s.post_end_at) },
     questionBank: { pre: s.pre_bank_id, post: s.post_bank_id },
+    shuffle: { pre: !!s.pre_shuffle, post: !!s.post_shuffle },
     allowRepeat,
   }
 }
@@ -44,8 +46,8 @@ export async function saveSettings(settings: AppSettings) {
   const toDb = (v: string) => (v ? new Date(v).toISOString() : null)
   const { error } = await db.from("app_settings").upsert({
     id: 1,
-    pre_enabled: settings.pre.enabled, pre_start_at: toDb(settings.pre.startAt), pre_end_at: toDb(settings.pre.endAt), pre_bank_id: settings.questionBank.pre,
-    post_enabled: settings.post.enabled, post_start_at: toDb(settings.post.startAt), post_end_at: toDb(settings.post.endAt), post_bank_id: settings.questionBank.post,
+    pre_enabled: settings.pre.enabled, pre_start_at: toDb(settings.pre.startAt), pre_end_at: toDb(settings.pre.endAt), pre_bank_id: settings.questionBank.pre, pre_shuffle: !!settings.shuffle?.pre,
+    post_enabled: settings.post.enabled, post_start_at: toDb(settings.post.startAt), post_end_at: toDb(settings.post.endAt), post_bank_id: settings.questionBank.post, post_shuffle: !!settings.shuffle?.post,
   })
   if (error) throw error
   const { data: participants } = await db.from("participants").select("id,nik").eq("role", "participant")

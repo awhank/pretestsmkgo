@@ -10,6 +10,7 @@ export interface AppSettings {
   pre: SessionSetting
   post: SessionSetting
   questionBank: { pre: string; post: string }
+  shuffle: { pre: boolean; post: boolean }
   allowRepeat: Record<string, { pre?: boolean; post?: boolean }>
 }
 
@@ -17,6 +18,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   pre: { enabled: false, startAt: "", endAt: "" },
   post: { enabled: false, startAt: "", endAt: "" },
   questionBank: { pre: "business_english", post: "business_english" },
+  shuffle: { pre: false, post: false },
   allowRepeat: {},
 }
 
